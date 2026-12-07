@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Let’s Find the Words</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Find the Words">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1F1738">
+<style>
+:root{--bg:#F5F2FA;--s:#fff;--ink:#231B33;--mute:#6E6585;--line:#E0DAEC;--vi:#6C4CE0;--sad:#5B8DB8;--anx:#E2A33B;--ang:#E0566A;--ovl:#3DAA86;--nau:#8AB34A;--en:#4B8FD6;--c:#6C4CE0}
+@media (prefers-color-scheme:dark){:root{--bg:#16121F;--s:#211B2E;--ink:#F1EDF8;--mute:#A99FC0;--line:#3A3150;color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 0}
+main{max-width:560px;margin:0 auto;padding:16px 14px calc(96px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;cursor:pointer}
+h2{font-size:1.3rem;margin:6px 0 10px;font-weight:800}h3{margin:14px 0 6px;font-size:1.02rem}
+.card{background:var(--s);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:26px 20px 22px;background:var(--s);border:1px solid var(--line);margin-bottom:12px}
+.hero .o{position:absolute;border-radius:50%;filter:blur(30px);opacity:.6}
+.hero>*:not(.o){position:relative}.hero small{color:var(--mute);font-weight:600}
+.hero h1{font-size:2.1rem;line-height:1.1;font-weight:800;margin:36px 0 22px}
+.cta{width:100%;border:0;border-radius:18px;padding:16px;font-weight:800;font-size:1.05rem;background:var(--ink);color:var(--bg)}
+.cta:disabled{opacity:.4}
+.ghost{border:1px solid var(--line);background:none;border-radius:12px;padding:8px 12px;font-weight:600;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border:2px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--s);font-weight:600}
+.chip[aria-pressed="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 20%,var(--s))}
+.tile{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:2px solid var(--line);border-radius:16px;background:var(--s);padding:14px;margin-bottom:8px;font-weight:600}
+.tile i{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none}.tile small{display:block;font-weight:400;color:var(--mute)}
+.pick{width:100%;text-align:left;border:2px solid var(--line);border-radius:14px;background:var(--s);padding:12px;font-weight:700}
+.pick[aria-pressed="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 20%,var(--s))}
+.pc{border-left:6px solid var(--c);padding:12px}.pc p{margin:6px 0 0;color:var(--mute);font-size:.92rem}
+.ex{display:none;margin-top:8px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 16%,var(--s));font-size:.93rem}.ex.on{display:block}
+.bar{display:flex;gap:4px;margin:0 0 14px}.bar i{flex:1;height:5px;border-radius:3px;background:var(--line)}.bar i.on{background:var(--vi)}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:var(--s);border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}
+.nav button{border:0;background:none;color:var(--mute);font-size:.75rem;font-weight:600;padding:4px 14px}.nav button span{display:block;font-size:1.3rem}
+.nav button[aria-current="true"]{color:var(--ink)}
+.row2{display:flex;gap:10px;margin-top:14px}.row2 .back{flex:none}
+.back{border:2px solid var(--line);background:none;border-radius:16px;padding:14px 18px;font-weight:700}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.scale .chip{text-align:center;padding:12px 0;border-radius:14px}
+textarea,.in{display:block;width:100%;max-width:100%;min-width:0;border:2px solid var(--line);border-radius:14px;background:var(--s);color:var(--ink);font:inherit;padding:12px;margin-top:6px;-webkit-appearance:none;appearance:none}
+textarea{min-height:90px}.in{min-height:50px}.in::-webkit-date-and-time-value{text-align:left;min-width:0}
+.g{display:inline-block;width:10px;height:10px;flex:none}.g.e{border-radius:50%;background:#8B5CF6}.g.p{background:#E5384F;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.g.n{background:#7DB82E;border-radius:2px}.g.t{background:#2F8BE6;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.em{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;min-height:24px;max-width:26px;margin-top:3px}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.82rem;color:var(--mute);margin-top:10px}.lg span{display:flex;align-items:center;gap:5px}
+.strip,.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.strip{font-size:.78rem;color:var(--mute)}.strip .em{margin:4px auto 0}
+.cal .h{font-size:.75rem;color:var(--mute)}
+.day{border:1px solid transparent;background:none;border-radius:10px;min-height:54px;padding:3px 0;font-size:.85rem;display:flex;flex-direction:column;align-items:center}
+.day.in{background:color-mix(in srgb,var(--vi) 12%,var(--s))}.day[aria-pressed="true"]{border-color:var(--vi);background:color-mix(in srgb,var(--vi) 26%,var(--s));font-weight:800}
+.day.today{text-decoration:underline}
+.head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.head button{border:0;background:none;font-size:1.4rem;padding:4px 12px}
+.tl{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.tl>div{flex:1}.tl small{display:block;color:var(--mute)}.tl .tm{color:var(--mute);font-weight:600}
+.tl .x{border:0;background:none;color:var(--mute);font-size:1.1rem}
+.bars{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:.92rem}.bars span:first-child{width:96px;flex:none}.bars .tr{flex:1;height:12px;border-radius:6px;background:var(--line)}.bars .tr i{display:block;height:100%;border-radius:6px;background:var(--vi)}.bars b{width:42px;text-align:right}
+.pat{border-left:6px solid var(--vi);padding:6px 12px;margin:8px 0;background:color-mix(in srgb,var(--vi) 10%,var(--s));border-radius:0 12px 12px 0}
+pre{white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:10px;font-size:.85rem;border:1px solid var(--line)}
+.mute{color:var(--mute);font-size:.9rem}
+:focus-visible{outline:3px solid var(--vi);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<section id="v-home">
+ <div class="hero" id="hero"><span class="o" style="width:150px;height:150px;background:var(--sad);right:-30px;top:-30px"></span><span class="o" style="width:120px;height:120px;background:var(--anx);right:70px;top:30px"></span><span class="o" style="width:130px;height:130px;background:var(--ang);right:-20px;top:70px"></span><span class="o" style="width:90px;height:90px;background:var(--ovl);right:100px;top:-20px"></span>
+  <small>Let’s Find the Words</small><h1 id="greet"></h1><button class="cta" id="go">Log how I feel</button></div>
+ <div class="card" id="wk"><b>This week</b><div class="strip" id="strip" style="margin-top:8px"></div></div>
+ <div id="wiz" hidden></div>
+</section>
+<section id="v-cal" hidden></section>
+<section id="v-ins" hidden></section>
+<section id="v-data" hidden></section>
+</main>
+<nav class="nav"><button data-v="home"><span>💬</span>Log</button><button data-v="cal"><span>📅</span>Calendar</button><button data-v="ins"><span>📊</span>Insights</button><button data-v="data"><span>⚙️</span>Data</button></nav>
+<script>
+const $=i=>document.getElementById(i),mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const K="lfw_v1";let DB={entries:[],g:0,lx:""};
+try{const r=localStorage.getItem(K);if(r)DB=Object.assign(DB,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(DB))}catch(e){}};
+const pd=n=>n<10?"0"+n:""+n,key=d=>d.getFullYear()+"-"+pd(d.getMonth()+1)+"-"+pd(d.getDate()),pk=k=>{const a=k.split("-").map(Number);return new Date(a[0],a[1]-1,a[2])};
+const fd=k=>pk(k).toLocaleDateString([],{month:"short",day:"numeric"});
+const fmt=t=>{let h=Math.floor(t/100),m=t%100;const p=h<12?"AM":"PM";h=h%12||12;return h+":"+pd(m)+" "+p},mn=t=>Math.floor(t/100)*60+t%100;
+const BK=[["early morning",5,8],["morning",8,12],["afternoon",12,17],["early evening",17,20],["late evening",20,23]];
+const bk=t=>{const h=Math.floor(t/100);for(const b of BK)if(h>=b[1]&&h<b[2])return b[0];return"overnight"};
+const today=()=>key(new Date());
+const G=["Hey, Let’s Talk About It","Hey, How’re You Feeling?","Hey, What’s Going On?"];
+$("greet").textContent=G[DB.g%3];DB.g=(DB.g+1)%3;save();
+/* data */
+const FAM={
+"Sad":["--sad",[["Lonely","Wanting connection and not having it, even when people are around.","At a family dinner you’re laughing along, but no one knows what’s really going on with you."],["Empty","A flat, hollow feeling. Less sharp than sadness, more like nothing is there.","You finish a project you worked on for months and feel no pride and no relief."],["Disappointed","Sadness that something didn’t turn out the way you hoped.","A friend cancels the weekend trip you’d been looking forward to, the night before."],["Hurt","Pain from something someone said or did.","A close friend forgets your birthday."],["Guilty","Feeling you did something wrong.","You snapped at your sister and keep replaying it."],["Ashamed","Feeling there’s something wrong with you, not just with what you did.","You avoid having anyone over because of how messy your home is."],["Grieving","Deep sorrow after a loss.","Weeks later, small reminders still catch you off guard."]]],
+"Scared / Anxious":["--anx",[["Anxious","A buzzing worry about what might happen, usually with a tense body.","Sunday night, you can’t stop running through everything that could go wrong on Monday."],["Worried","Thinking over and over about one specific problem.","You keep checking your phone for news about a sick relative."],["Insecure","Doubting that you’re good enough or that you belong.","A coworker shares a polished idea and you suddenly feel you shouldn’t speak up."],["Exposed","Feeling seen or judged when you didn’t choose to be.","You realize everyone on the video call just heard your mistake."],["Helpless","Feeling you can’t change what’s happening.","You watch a loved one struggle and can’t fix it."],["Rejected","Feeling unwanted or left out.","Your invitation is ignored while others are included."]]],
+"Angry":["--ang",[["Frustrated","Being blocked from something you want or need.","You’ve called the insurance company three times and keep getting transferred."],["Irritated","Small things keep grating on you.","Chewing sounds suddenly feel unbearable."],["Resentful","Anger that lingers because something felt unfair.","You always cover for a teammate who never says thanks, and it’s souring how you see them."],["Let Down","Hurt mixed with anger when someone didn’t come through.","A friend promised to help you move and never showed up."],["Betrayed","Trust broken by someone you relied on.","A friend shared something you told them privately."],["Disrespected","Feeling treated as if you don’t matter.","Someone talks over you in every meeting."]]],
+"Overloaded":["--ovl",[["Overwhelmed","Too much at once, with no clear place to start.","Bills, emails, a sick parent and a deadline all land on the same day."],["Stressed","Pressure that feels bigger than what you can handle.","Three deadlines hit before you’ve had lunch."],["Burned Out","Running on empty after stress that lasted too long.","You used to like your job; now opening your laptop feels heavy."],["Numb","Cut off from feeling much of anything.","A friend shares great news and you can’t find any reaction."],["Unfocused","Your attention won’t stay on anything.","You reread the same email five times."]]],
+"Disgusted / Awful":["--en",[["Awful","Generally terrible and hard to pin down.","You wake up feeling off and nothing helps."],["Repelled","A strong urge to pull away from something.","A smell or sight makes you recoil."],["Horrified","Shock plus dread at something terrible.","You see a news story and can’t stop thinking about it."],["Hesitant","Pulled back, unsure whether to go ahead.","You keep postponing a decision you can’t get comfortable with."]]],
+"Shaken / Confused":["--vi",[["Shocked","Stunned by something unexpected.","News arrives that changes your plans in an instant."],["Startled","A quick jolt from something sudden.","A door slams behind you and your heart pounds."],["Confused","Can’t make sense of what’s happening.","Two people give you opposite instructions."],["Dismayed","Upset and discouraged by bad news.","You see the repair estimate."],["Disillusioned","Realizing something isn’t as good as you believed.","A role you worked toward turns out nothing like you imagined."]]]};
+const BODY=[{g:"Nausea & Stomach",c:"n",col:"--nau",i:[["Nauseous","An unsettled stomach with a sense you might throw up."],["Queasy","A mild, lingering stomach unease. Gentler than nauseous."],["About to Vomit","Strong nausea, often with extra saliva. It feels like it’s coming."],["Bloated","A tight, full or puffy belly."],["Cramping","Squeezing, tightening waves in the belly."],["Heartburn","Burning in the chest or throat, often after eating."]]},
+{g:"Pain",c:"p",col:"--ang",i:[["Achy","Dull, widespread soreness, like having the flu."],["Sharp","Quick, piercing and in one exact spot."],["Shooting","Travels along a path, like a zap."],["Burning","Hot and stinging."],["Throbbing","Pulses with your heartbeat."],["Tight","Squeezing or pressure."],["Numb / Tingling","Less feeling, or pins and needles."],["Dull","Steady, low-level discomfort."],["Stabbing","Sudden, deep and intense."]]},
+{g:"Energy",c:"t",col:"--en",i:[["Drained","Used up, as if the battery is empty."],["Foggy","Hard to think or focus."],["Wired and Tired","Exhausted but unable to settle."],["Dizzy","Spinning or unsteady."],["Weak","Muscles feel like they have no strength."]]},
+{g:"Basic Needs",c:"t",col:"--ovl",i:[["Hungry","Your body needs food."],["Thirsty","Your body needs water."],["Too Hot","Overheated or flushed."],["Too Cold","Chilled or shivery."],["Need the Bathroom","Your body needs a restroom."],["Need Quiet","Noise or activity is too much."]]}];
+const CATS=[["pain","Something Hurts","pain, discomfort, nausea","--ang"],["energy","No Energy","tired, foggy, dizzy","--en"],["need","A Basic Need","hungry, hot, cold, noisy","--ovl"],["emo","Emotions","sad, anxious, angry…","--vi"]];
+const TY={e:"Emotion",p:"Pain",n:"Nausea",t:"Energy & Needs"},TO=["e","p","n","t"];
+const gl=(t)=>{const i=mk("i","g "+t);return i};
+const emFor=k=>{const em=mk("div","em"),es=ents(k);TO.forEach(t=>{if(es.some(e=>e.c==t))em.appendChild(gl(t))});return em};
+const ents=k=>DB.entries.filter(e=>e.d==k).sort((a,b)=>a.t-b.t);
+/* nav */
+let view="home",W=null,S={day:today(),cm:null,R:"week"};const t0=new Date();S.cm={y:t0.getFullYear(),m:t0.getMonth()};
+const show=v=>{view=v;["home","cal","ins","data"].forEach(x=>$("v-"+x).hidden=x!=v);document.querySelectorAll(".nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.v==v));({home:drawHome,cal:drawCal,ins:drawIns,data:drawData})[v]();scrollTo(0,0)};
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>show(b.dataset.v));
+/* home + log wizard */
+$("go").onclick=()=>{W={step:0,cat:null,fam:null,sel:[],lvl:0,note:"",done:false};drawHome()};
+function drawHome(){$("hero").hidden=$("wk").hidden=!!W;$("wiz").hidden=!W;if(W)return renderW();
+ const st=$("strip");st.innerHTML="";for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const c=mk("div");c.appendChild(mk("div",0,"SMTWTFS"[d.getDay()]));c.appendChild(emFor(key(d)));st.appendChild(c)}}
+const steps=()=>["cat"].concat(W.cat=="emo"?["fam","words"]:["pick"],["final"]);
+function renderW(){const w=$("wiz");w.innerHTML="";
+ if(W.done){const c=mk("div","card");c.appendChild(mk("h2",0,"Logged ✓"));c.appendChild(mk("p",0,W.msg));const b=mk("button","cta","Done");b.onclick=()=>{W=null;drawHome()};c.appendChild(b);w.appendChild(c);return}
+ const ss=steps(),s=ss[W.step],bar=mk("div","bar");ss.forEach((_,i)=>bar.appendChild(mk("i",i<=W.step?"on":"")));w.appendChild(bar);
+ const back=()=>{const b=mk("button","back","Back");b.onclick=()=>{if(W.step==0)W=null;else W.step--;drawHome()};return b};
+ if(s=="cat"){w.appendChild(mk("h2",0,"What’s closest to “I don’t feel well”?"));CATS.forEach(c=>{const b=mk("button","tile");b.style.setProperty("--c","var("+c[3]+")");b.innerHTML="<i></i><span></span>";b.lastChild.textContent=c[1];b.lastChild.appendChild(mk("small",0,c[2]));b.onclick=()=>{W.cat=c[0];W.sel=[];W.step=1;drawHome()};w.appendChild(b)});w.appendChild(back());return}
+ if(s=="fam"){w.appendChild(mk("h2",0,"Which family is closest?"));Object.keys(FAM).forEach(f=>{const b=mk("button","tile",f);b.style.setProperty("--c","var("+FAM[f][0]+")");b.onclick=()=>{W.fam=f;W.sel=[];W.step=2;drawHome()};w.appendChild(b)});w.appendChild(back());return}
+ if(s=="pick"||s=="words"){w.appendChild(mk("h2",0,s=="words"?"Which words fit?":"Pick all that fit"));
+  const G=s=="words"?[{g:"",c:"e",col:FAM[W.fam][0],i:FAM[W.fam][1]}]:W.cat=="pain"?[BODY[0],BODY[1]]:W.cat=="energy"?[BODY[2]]:[BODY[3]];
+  const nx=mk("button","cta");const upd=()=>{nx.disabled=!W.sel.length;nx.textContent=W.sel.length?"Next":"Pick at least one"};
+  G.forEach(g=>{if(g.g)w.appendChild(mk("h3",0,g.g));g.i.forEach(it=>{const c=mk("div","card pc");c.style.setProperty("--c","var("+g.col+")");
+   const b=mk("button","pick",it[0]),on=()=>W.sel.some(x=>x.n==it[0]);b.setAttribute("aria-pressed",on());
+   b.onclick=()=>{if(on())W.sel=W.sel.filter(x=>x.n!=it[0]);else W.sel.push({n:it[0],c:g.c});b.setAttribute("aria-pressed",on());upd()};
+   c.appendChild(b);c.appendChild(mk("p",0,it[1]));
+   if(it[2]){const x=mk("div","ex",it[2]),eb=mk("button","ghost","See a real-life example");eb.onclick=()=>{x.classList.toggle("on");eb.textContent=x.classList.contains("on")?"Hide example":"See a real-life example"};c.appendChild(eb);c.appendChild(x)}
+   w.appendChild(c)})});
+  nx.onclick=()=>{W.step++;drawHome()};upd();const r=mk("div","row2");r.appendChild(back());r.appendChild(nx);w.appendChild(r);return}
+ w.appendChild(mk("h2",0,"Almost done"));w.appendChild(mk("p","mute","You’re logging: "+W.sel.map(x=>x.n).join(", ")));
+ w.appendChild(mk("h3",0,"How strong? (optional)"));const sc=mk("div","scale");
+ for(let v=1;v<=10;v++){const b=mk("button","chip",String(v));b.setAttribute("aria-pressed",W.lvl==v);b.onclick=()=>{W.lvl=W.lvl==v?0:v;sc.querySelectorAll(".chip").forEach((x,i)=>x.setAttribute("aria-pressed",W.lvl==i+1))};sc.appendChild(b)}w.appendChild(sc);
+ w.appendChild(mk("h3",0,"Notes"));const ta=mk("textarea");ta.placeholder="Add context: what was happening?";ta.value=W.note;ta.oninput=()=>W.note=ta.value;w.appendChild(ta);
+ const ch=mk("div","chips");["What was happening?","Where was I?","Who was I with?","What had I eaten or drunk?","How did I sleep?"].forEach(p=>{const b=mk("button","chip",p);b.onclick=()=>{ta.value+=(ta.value?"\n":"")+p+" ";W.note=ta.value;ta.focus()};ch.appendChild(b)});w.appendChild(ch);
+ w.appendChild(mk("h3",0,"When did you feel this?"));const n=new Date(),inp=mk("input","in");inp.type="datetime-local";inp.value=key(n)+"T"+pd(n.getHours())+":"+pd(n.getMinutes());w.appendChild(inp);
+ w.appendChild(mk("p","mute","Defaults to right now. Change it if you’re logging something from earlier."));
+ const sb=mk("button","cta","Submit log");sb.onclick=()=>{const v=inp.value||(key(n)+"T"+pd(n.getHours())+":"+pd(n.getMinutes())),d=v.slice(0,10),t=+v.slice(11,13)*100+ +v.slice(14,16);
+  W.sel.forEach(x=>DB.entries.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),d:d,t:t,c:x.c,n:x.n,l:W.lvl,note:W.note.trim()}));save();S.day=d;
+  W.msg=pk(d).toLocaleDateString([],{weekday:"short",month:"short",day:"numeric"})+" · "+fmt(t)+" · "+W.sel.map(x=>x.n).join(", ");W.done=true;drawHome()};
+ const r=mk("div","row2");r.appendChild(back());r.appendChild(sb);sb.style.flex=1;w.appendChild(r)}
+/* calendar */
+function dayList(k,box){box.innerHTML="";const es=ents(k);if(!es.length)box.appendChild(mk("p","mute","Nothing logged this day."));
+ es.forEach(e=>{const r=mk("div","tl");r.appendChild(gl(e.c));r.firstChild.style.marginTop="6px";const d=mk("div");d.appendChild(mk("b",0,e.n+(e.l?" · "+e.l+"/10":"")));if(e.note)d.appendChild(mk("small",0,e.note));r.appendChild(d);r.appendChild(mk("span","tm",fmt(e.t)));
+  const x=mk("button","x","✕");x.setAttribute("aria-label","Delete entry");x.onclick=()=>{if(confirm("Delete this entry?")){DB.entries=DB.entries.filter(y=>y.id!=e.id);save();show(view)}};r.appendChild(x);box.appendChild(r)})}
+function rangeKeys(){const n={day:1,week:7,month:30}[S.R],b=pk(S.day),a=[];for(let i=n-1;i>=0;i--){const d=new Date(b);d.setDate(d.getDate()-i);a.push(key(d))}return a}
+function drawCal(){const c=$("v-cal");c.innerHTML="";const {y,m}=S.cm,hd=mk("div","head"),pv=mk("button",0,"‹"),nx=mk("button",0,"›");
+ pv.onclick=()=>{S.cm=m?{y,m:m-1}:{y:y-1,m:11};drawCal()};nx.onclick=()=>{S.cm=m<11?{y,m:m+1}:{y:y+1,m:0};drawCal()};
+ hd.appendChild(pv);hd.appendChild(mk("b",0,new Date(y,m,1).toLocaleDateString([],{month:"long",year:"numeric"})));hd.appendChild(nx);
+ const card=mk("div","card");card.appendChild(hd);const g=mk("div","cal");"SMTWTFS".split("").forEach(x=>g.appendChild(mk("div","h",x)));
+ const rk=rangeKeys(),off=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate();for(let i=0;i<off;i++)g.appendChild(mk("div"));
+ for(let d=1;d<=dim;d++){const k=y+"-"+pd(m+1)+"-"+pd(d),b=mk("button","day");b.appendChild(mk("span",0,String(d)));b.appendChild(emFor(k));b.setAttribute("aria-pressed",k==S.day);if(k==today())b.classList.add("today");b.onclick=()=>{S.day=k;drawCal()};g.appendChild(b)}
+ card.appendChild(g);const lg=mk("div","lg");TO.forEach(t=>{const s=mk("span");s.appendChild(gl(t));s.appendChild(document.createTextNode(TY[t]));lg.appendChild(s)});card.appendChild(lg);c.appendChild(card);
+ const dc=mk("div","card");dc.appendChild(mk("b",0,pk(S.day).toLocaleDateString([],{weekday:"long",month:"long",day:"numeric"})));const bx=mk("div");dc.appendChild(bx);dayList(S.day,bx);c.appendChild(dc)}
+/* insights */
+function drawIns(){const c=$("v-ins");c.innerHTML="";const R=S.R,ks=rangeKeys(),n=ks.length,iT=S.day==today();
+ const ch=mk("div","chips");["day","week","month"].forEach(k=>{const b=mk("button","chip",k[0].toUpperCase()+k.slice(1));b.setAttribute("aria-pressed",k==R);b.onclick=()=>{S.R=k;drawIns()};ch.appendChild(b)});c.appendChild(ch);
+ const lab=n==1?fd(ks[0]):fd(ks[0])+" – "+fd(ks[n-1]);c.appendChild(mk("p","mute","Ending on "+fd(S.day)+". Change the day in Calendar."));
+ const when=R=="day"?(iT?"today":"that day"):(iT?"this ":"that ")+R,all=[];ks.forEach(k=>ents(k).forEach(e=>all.push(e)));
+ const L=["Let’s Find the Words · "+lab],T=[],a=mk("div","card"),p=mk("div","card");
+ if(R=="day"){const es=ents(S.day);a.appendChild(mk("h3",0,"Logged on "+fd(S.day)));const bx=mk("div");a.appendChild(bx);dayList(S.day,bx);if(!es.length)L.push("Nothing logged");es.forEach(e=>L.push(fmt(e.t)+" · "+e.n));
+  const names=[...new Set(es.map(e=>e.n))];names.forEach(nm=>{const ts=es.filter(e=>e.n==nm).map(e=>fmt(e.t));if(ts.length>1)T.push("You logged "+nm.toLowerCase()+" "+ts.length+" times: "+ts.join(", ")+".")});
+  for(let i=0;i<es.length;i++)for(let j=i+1;j<es.length;j++){if(es[i].n!=es[j].n&&mn(es[j].t)-mn(es[i].t)<=60&&T.length<4)T.push(es[i].n+" ("+fmt(es[i].t)+") and "+es[j].n.toLowerCase()+" ("+fmt(es[j].t)+") were logged within an hour of each other.")}
+  if(!T.length)T.push("No patterns for a single day yet.")}
+ else{const cnt={};ks.forEach(k=>[...new Set(ents(k).map(e=>e.n))].forEach(nm=>cnt[nm]=(cnt[nm]||0)+1));
+  const top=Object.keys(cnt).sort((x,y)=>cnt[y]-cnt[x]).slice(0,5);a.appendChild(mk("h3",0,"Share of days with each feeling, "+lab));
+  if(!top.length)a.appendChild(mk("p","mute","Nothing logged in this range."));
+  top.forEach(nm=>{const pc=Math.round(cnt[nm]/n*100),r=mk("div","bars");r.appendChild(mk("span",0,nm));const tr=mk("span","tr");tr.appendChild(mk("i"));tr.firstChild.style.width=pc+"%";r.appendChild(tr);r.appendChild(mk("b",0,pc+"%"));a.appendChild(r);L.push(nm+": "+cnt[nm]+" of "+n+" days ("+pc+"%)")});
+  if(n>=7){const tm=[],co=[],names=Object.keys(cnt);
+   names.forEach(x=>{const es=all.filter(e=>e.n==x);if(es.length<3)return;const bc={};es.forEach(e=>{const b=bk(e.t);bc[b]=(bc[b]||0)+1});const bb=Object.keys(bc).sort((u,v)=>bc[v]-bc[u])[0],pp=bc[bb]/es.length;if(pp>=.5)tm.push([x,bb,pp,es.length])});
+   names.forEach(x=>{const dx=ks.filter(k=>ents(k).some(e=>e.n==x));if(dx.length<3)return;names.forEach(y=>{if(y==x)return;const b=dx.filter(k=>ents(k).some(e=>e.n==y)).length,pp=b/dx.length;if(pp>=.5)co.push([x,y,pp,dx.length])})});
+   const so=(u,v)=>v[2]-u[2]||v[3]-u[3];tm.sort(so).slice(0,2).forEach(q=>T.push(Math.round(q[2]*100)+"% of your "+q[0].toLowerCase()+" logs "+when+" were "+(q[1]=="overnight"?"overnight":"in the "+q[1])+"."));
+   co.sort(so).slice(0,2).forEach(q=>T.push(Math.round(q[2]*100)+"% of the times you logged "+q[0].toLowerCase()+" "+when+", you also logged "+q[1].toLowerCase()+"."))}
+  if(!T.length)T.push("No clear patterns yet. They show up once there’s about a week of entries.")}
+ p.appendChild(mk("h3",0,"Patterns"));T.forEach(t=>{p.appendChild(mk("div","pat",t));if(!/^No /.test(t))L.push(t)});c.appendChild(a);c.appendChild(p);
+ const sh=mk("div","card");sh.appendChild(mk("h3",0,"Share"));sh.appendChild(mk("pre",0,L.join("\n")));const sb=mk("button","cta","Share or copy");
+ sb.onclick=()=>{const t=L.join("\n");try{if(navigator.share)navigator.share({text:t});else{navigator.clipboard.writeText(t);sb.textContent="Copied"}}catch(e){sb.textContent="Select the text above to copy"}};sh.appendChild(sb);c.appendChild(sh)}
+/* data */
+let mode=1,msg="";
+function drawData(){const c=$("v-data");c.innerHTML="";
+ const e1=mk("div","card");e1.appendChild(mk("h3",0,"Save all my data"));e1.appendChild(mk("p","mute","One file with every entry and note. "+(DB.lx?"Last export: "+DB.lx+".":"You haven’t exported yet.")+" "+DB.entries.length+" entries on this phone."));
+ const eb=mk("button","cta","Export file");eb.onclick=async()=>{const o={app:"Let’s Find the Words",version:1,exported:new Date().toISOString(),entries:DB.entries},name="lets-find-the-words-"+today()+".json",txt=JSON.stringify(o,null,1);
+  try{const f=new File([txt],name,{type:"application/json"});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else{const u=URL.createObjectURL(new Blob([txt],{type:"application/json"})),a=mk("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove()}
+   DB.lx=fd(today());save()}catch(e){}drawData()};e1.appendChild(eb);c.appendChild(e1);
+ const e2=mk("div","card");e2.appendChild(mk("h3",0,"Load a saved file"));const ch=mk("div","chips");
+ [["Add to what’s here",1],["Replace everything",0]].forEach(x=>{const b=mk("button","chip",x[0]);b.setAttribute("aria-pressed",mode==x[1]);b.onclick=()=>{mode=x[1];ch.querySelectorAll(".chip").forEach(y=>y.setAttribute("aria-pressed",y==b))};ch.appendChild(b)});e2.appendChild(ch);
+ const fi=mk("input");fi.type="file";fi.accept=".json,application/json";const mo=mk("p");mo.style.fontWeight="600";mo.textContent=msg;
+ fi.onchange=()=>{const f=fi.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||!Array.isArray(o.entries))throw 0;
+  const ok=o.entries.filter(e=>e&&/^\d{4}-\d\d-\d\d$/.test(e.d)&&Number.isInteger(e.t)&&e.t>=0&&e.t<=2359&&TY[e.c]&&typeof e.n=="string").map(e=>({id:String(e.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6)),d:e.d,t:e.t,c:e.c,n:e.n.slice(0,60),l:Math.min(10,Math.max(0,+e.l||0)),note:String(e.note||"").slice(0,2000)}));
+  if(!mode&&!confirm("Replace all "+DB.entries.length+" entries on this phone with "+ok.length+" from the file?")){return}
+  if(mode){const have=new Set(DB.entries.map(e=>e.id));const add=ok.filter(e=>!have.has(e.id));DB.entries=DB.entries.concat(add);msg="Added "+add.length+" entries ("+(ok.length-add.length)+" already here)."}else{DB.entries=ok;msg="Restored "+ok.length+" entries."}
+  save()}catch(x){msg="That file isn’t a Let’s Find the Words backup. Nothing was changed."}drawData()};r.readAsText(f)};
+ e2.appendChild(fi);e2.appendChild(mo);c.appendChild(e2);
+ const e3=mk("div","card");e3.appendChild(mk("h3",0,"Erase everything"));e3.appendChild(mk("p","mute","Deletes all entries from this phone. Export first if you want a copy."));
+ const db=mk("button","back","Erase all data");db.onclick=()=>{if(confirm("Erase all entries on this phone? This can’t be undone.")){DB.entries=[];save();msg="";drawData()}};e3.appendChild(db);c.appendChild(e3);
+ c.appendChild(mk("p","mute","Everything stays on this phone. Export now and then in case the phone is lost or reset."))}
+drawHome();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
